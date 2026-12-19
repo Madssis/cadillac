@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- SEO & Metadata -->
+    <title>Cadillacs and Dinosaurs - Play Free Online 60 FPS Arcade</title>
+    <meta name="description" content="Play the legendary 1993 Capcom arcade beat 'em up Cadillacs and Dinosaurs online in any browser. 60 FPS WebAssembly emulation, mobile touch controls, gamepad support, and CRT scanlines.">
+    <meta name="keywords" content="Cadillacs and Dinosaurs, Capcom CPS1, arcade emulator, play online, retro gaming, Mustapha Cairo, WebAssembly, browser game">
+    <meta name="author" content="Atlas & Antigravity">
+    <meta name="theme-color" content="#07090e">
+    
+    <!-- Mobile App Capabilities -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Dino Arcade">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cadillacs and Dinosaurs - Browser Arcade">
+    <meta property="og:description" content="Play Capcom's 1993 classic Cadillacs & Dinosaurs instantly on any device at 60 FPS!">
+    <meta property="og:image" content="https://archive.org/download/cadillacs-and-dinosaurs-world/cadillacs%20and%20dinosaurs.png">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="preconnect" href="https://cdn.emulatorjs.org" crossorigin>
+
+    <!-- Optional fonts must not hold up emulator startup on slow connections. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&amp;family=Outfit:wght@300;400;600;700&amp;family=Press+Start+2P&amp;display=swap" media="print" onload="this.media='all'">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/touch-controls.css">
+</head>
+<body>
+
+<div id="app-container">
+    <!-- Main Arcade Viewport Container -->
+    <main id="arcade-viewport-container" class="edge-to-edge">
+        <div class="game-screen-wrapper">
+            <!-- EmulatorJS Target Canvas Viewport -->
+            <div id="game-viewport"></div>
+
+            <!-- Compact arcade system controls -->
+            <div id="game-system-controls" aria-label="Arcade controls">
+                <button id="btn-insert-coin" type="button" aria-label="Insert coin" title="Insert Coin (5)">🪙 <span>Coin</span></button>
+                <button id="btn-start-p1" type="button" aria-label="Start player one" title="1P Start (1 / Enter)">▶ <span>Start</span></button>
+            </div>
+
+            <!-- Realistic CRT Scanlines & Tube Curved Overlay -->
+            <div id="crt-overlay" class="crt-active"></div>
+
+
+        </div>
+    </main>
+</div>
+
+<!-- ==========================================================================
+     Character Moves & Weapon Dossier Modal
+     ========================================================================== -->
+<div id="moves-modal" class="arcade-modal">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h3 class="modal-title"><span>📜</span> CHARACTER MOVES & WEAPONS ARSENAL</h3>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <!-- Dynamic Character Cards Container -->
+            <div id="character-cards-list" class="character-cards-grid"></div>
+
+            <!-- Weapons Arsenal Section -->
+            <div class="arsenal-section">
+                <h3><span>🔫</span> Weapons & Vehicles</h3>
+                <div id="weapons-list" class="weapons-grid"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================================================
+     Controls & Help Modal
+     ========================================================================== -->
+<div id="help-modal" class="arcade-modal">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h3 class="modal-title"><span>⌨️</span> CONTROLS & SHORTCUTS GUIDE</h3>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="controls-guide-grid">
+                <!-- Keyboard Guide -->
+                <div class="guide-box">
+                    <h4><span>⌨️</span> Keyboard (Default)</h4>
+                    <table class="control-table">
+                        <tr><td>Move (Up / Down / Left / Right)</td><td>W, S, A, D or Arrow Keys</td></tr>
+                        <tr><td>Attack / Punch / Shoot</td><td>J or Z</td></tr>
+                        <tr><td>Jump</td><td>K or X</td></tr>
+                        <tr><td>Special Whirlwind (A + B)</td><td>L or Spacebar</td></tr>
+                        <tr><td>Insert Coin</td><td>5 or C</td></tr>
+                        <tr><td>1P Start</td><td>1 or Enter</td></tr>
+                        <tr><td>Toggle Fullscreen</td><td>F</td></tr>
+                    </table>
+                </div>
+
+                <!-- Gamepad Guide -->
+                <div class="guide-box">
+                    <h4><span>🎮</span> Gamepad (Xbox / PlayStation / 8BitDo)</h4>
+                    <table class="control-table">
+                        <tr><td>Movement</td><td>D-Pad / Left Stick</td></tr>
+                        <tr><td>Attack</td><td>Button A (Xbox) / ✕ (PS)</td></tr>
+                        <tr><td>Jump</td><td>Button B (Xbox) / ○ (PS)</td></tr>
+                        <tr><td>Special (A + B)</td><td>Button X / Y / R1</td></tr>
+                        <tr><td>Insert Coin</td><td>Select / View / Share</td></tr>
+                        <tr><td>Start Game</td><td>Start / Options / Menu</td></tr>
+                        <tr><td>Auto-Detection</td><td>Plug-and-play instant</td></tr>
+                    </table>
+                </div>
+
+                <!-- Mobile Touch Guide -->
+                <div class="guide-box">
+                    <h4><span>📱</span> Mobile & Tablet Touch</h4>
+                    <table class="control-table">
+                        <tr><td>8-Way D-Pad</td><td>Bottom-Left Virtual Pad</td></tr>
+                        <tr><td>Attack (A)</td><td>Red Button (Punch / Shoot)</td></tr>
+                        <tr><td>Jump (B)</td><td>Blue Button (Jump)</td></tr>
+                        <tr><td>Special (SP)</td><td>Amber Button (Super Kick)</td></tr>
+                        <tr><td>Coin & Start</td><td>Center Bottom Pills</td></tr>
+                        <tr><td>Haptic Feedback</td><td>Tactile vibration on tap</td></tr>
+                        <tr><td>Orientation</td><td>Rotate to Landscape for full screen</td></tr>
+                    </table>
+                </div>
+
+                <!-- Tips & Features -->
+                <div class="guide-box">
+                    <h4><span>💡</span> Pro Tips & Features</h4>
+                    <ul style="padding-left: 18px; font-size: 12px; color: var(--text-secondary); line-height: 1.6;">
+                        <li><strong>Mustapha Flying Kick:</strong> Double-tap Right (run) then Jump + Attack to unleash the flying kick!</li>
+                        <li><strong>Stage 3 Cadillac:</strong> Hop into the 1958 Cadillac Eldorado and steer to run down enemy gangs.</li>
+                        <li><strong>Save / Load States:</strong> EmulatorJS allows instant state saves saved to your browser IndexedDB.</li>
+                        <li><strong>Drag & Drop ROMs:</strong> Drag any CPS-1 ROM zip file into the window to play alternate arcade games!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="js/sfx.js"></script>
+<script src="js/character-data.js"></script>
+<script src="js/gamepad.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/fullscreen.js"></script>
+<script src="js/control-layout.js"></script>
+<script src="js/emulator-startup.js"></script>
+<script src="js/session-recovery.js"></script>
+<script src="js/lockstep.js"></script>
+<script src="js/pairing-qr.js"></script>
+<script src="js/multiplayer.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

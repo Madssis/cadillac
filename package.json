@@ -1,0 +1,36 @@
+{
+  "name": "cadillacs-and-dinosaurs-web",
+  "version": "1.0.0",
+  "description": "Play Capcom's classic Cadillacs and Dinosaurs arcade game directly in any browser on any device at 60 FPS.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve -l 3000 .",
+    "dev": "npx serve -l 3000 .",
+    "serve:py": "python3 -m http.server 3000",
+    "test": "node --test tests/*.test.cjs",
+    "test:browser": "node tests/multiplayer.browser.cjs",
+    "vendor:qr": "node scripts/vendor-qr.cjs",
+    "test:qr-browser": "node tests/pairing-qr.browser.cjs",
+    "test:mobile-browser": "node tests/mobile-layout.browser.cjs",
+    "test:manual-browser": "node tests/manual-save.browser.cjs",
+    "test:progress-browser": "node tests/startup-progress.browser.cjs"
+  },
+  "keywords": [
+    "cadillacs-and-dinosaurs",
+    "arcade",
+    "emulator",
+    "webassembly",
+    "capcom",
+    "cps1",
+    "cps1.5",
+    "retro-gaming",
+    "fbneo"
+  ],
+  "author": "Imam Hasan",
+  "license": "MIT",
+  "devDependencies": {
+    "jsqr": "1.4.0",
+    "playwright": "1.64.0",
+    "qrcode-generator": "1.4.4"
+  }
+}

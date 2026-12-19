@@ -1,0 +1,516 @@
+/* ==========================================================================
+   Cadillacs and Dinosaurs - Ultra-Smooth Mobile Virtual Arcade Controls
+   Zero-lag multi-touch overlay with haptic-ready button styling.
+   ========================================================================== */
+
+#virtual-touch-controls {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: calc(16px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px));
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+#virtual-touch-controls.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Enable pointer events on actual interactive controls */
+.touch-dpad-cluster,
+.touch-action-cluster,
+.touch-system-cluster {
+    pointer-events: auto;
+}
+
+/* ==========================================================================
+   Left Side: 8-Way Virtual D-Pad
+   ========================================================================== */
+.touch-dpad-cluster {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    background: radial-gradient(circle, rgba(14, 18, 29, 0.7) 0%, rgba(7, 9, 14, 0.85) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7), inset 0 0 15px rgba(0, 0, 0, 0.6);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    touch-action: none;
+}
+
+.dpad-btn {
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary, #94a3b8);
+    font-size: 18px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: all 0.1s ease;
+}
+
+.dpad-btn:active,
+.dpad-btn.active {
+    background: rgba(0, 245, 212, 0.35);
+    color: #fff;
+    text-shadow: 0 0 10px rgba(0, 245, 212, 0.8);
+    box-shadow: inset 0 0 12px rgba(0, 245, 212, 0.5);
+}
+
+.dpad-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.dpad-center-nub {
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dpad-diagonal {
+    opacity: 0.3;
+    font-size: 11px;
+}
+
+.dpad-diagonal:active,
+.dpad-diagonal.active {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Right Side: Action Buttons Cluster (A, B, Special)
+   ========================================================================== */
+.touch-action-cluster {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+}
+
+.arcade-action-btn {
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), inset 0 3px 6px rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.08s ease, filter 0.08s ease, box-shadow 0.08s ease;
+}
+
+.arcade-action-btn:active,
+.arcade-action-btn.active {
+    transform: scale(0.92);
+    filter: brightness(1.3);
+    box-shadow: 0 0 20px currentColor, inset 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+/* Button A: Attack (Punch / Shoot) */
+.btn-action-a {
+    width: 68px;
+    height: 68px;
+    bottom: 12px;
+    right: 90px;
+    background: radial-gradient(circle at 35% 35%, #ff3b69 0%, #be123c 100%);
+    color: #fff;
+}
+
+/* Button B: Jump */
+.btn-action-b {
+    width: 68px;
+    height: 68px;
+    bottom: 50px;
+    right: 12px;
+    background: radial-gradient(circle at 35% 35%, #38bdf8 0%, #0369a1 100%);
+    color: #fff;
+}
+
+/* Special Button (A + B Combo) */
+.btn-action-sp {
+    width: 52px;
+    height: 52px;
+    top: 6px;
+    right: 64px;
+    background: radial-gradient(circle at 35% 35%, #fbbf24 0%, #b45309 100%);
+    color: #000;
+}
+
+.btn-letter {
+    font-family: var(--font-pixel, monospace);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.btn-label {
+    font-family: var(--font-tech, sans-serif);
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+    opacity: 0.9;
+}
+
+/* ==========================================================================
+   Center: System Coin & Start Buttons
+   ========================================================================== */
+.touch-system-cluster {
+    position: absolute;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 16px;
+    background: rgba(14, 18, 29, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 6px 14px;
+    border-radius: 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    touch-action: none;
+}
+
+.touch-pill-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: var(--font-tech, sans-serif);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: all 0.1s ease;
+}
+
+.touch-pill-btn:active,
+.touch-pill-btn.active {
+    background: rgba(255, 183, 3, 0.3);
+    border-color: #ffb703;
+    color: #ffb703;
+    transform: scale(0.95);
+    box-shadow: 0 0 12px rgba(255, 183, 3, 0.4);
+}
+
+/* ==========================================================================
+   Responsive Adaptations for Small Phones & Tablets
+   ========================================================================== */
+@media (max-width: 768px) {
+    .touch-dpad-cluster {
+        width: 145px;
+        height: 145px;
+    }
+
+    .touch-action-cluster {
+        width: 155px;
+        height: 155px;
+    }
+
+    .btn-action-a, .btn-action-b {
+        width: 58px;
+        height: 58px;
+    }
+
+    .btn-action-a {
+        bottom: 8px;
+        right: 76px;
+    }
+
+    .btn-action-b {
+        bottom: 42px;
+        right: 8px;
+    }
+
+    .btn-action-sp {
+        width: 44px;
+        height: 44px;
+        top: 8px;
+        right: 54px;
+    }
+
+    .touch-pill-btn {
+        padding: 5px 10px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    #virtual-touch-controls {
+        padding: 10px;
+    }
+
+    .touch-dpad-cluster {
+        width: 130px;
+        height: 130px;
+    }
+
+    .touch-action-cluster {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+/* The mobile frame follows the real viewport without rotating camera or input. */
+#mobile-game-frame {
+    position: fixed;
+    border: 0;
+    display: block;
+    transform-origin: top left;
+    background: #000;
+}
+.mobile-game-content #app-container {
+    width: 100%;
+    height: 100dvh;
+}
+.mobile-game-content #arcade-viewport-container.edge-to-edge .game-screen-wrapper {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: auto;
+    box-shadow: none;
+}
+.mobile-game-content #game-viewport {
+    width: 100%;
+    height: 100%;
+}
+
+#game-fullscreen {
+    position: fixed;
+    top: calc(56px + env(safe-area-inset-top, 0px));
+    right: max(8px, env(safe-area-inset-right));
+    z-index: 10000;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #ffffff55;
+    border-radius: 50%;
+    background: #0009;
+    color: white;
+    font: 26px sans-serif;
+    touch-action: manipulation;
+    cursor: pointer;
+}
+#game-fullscreen.is-fullscreen { color: #00f5d4; }
+#fullscreen-help {
+    position: fixed;
+    top: calc(104px + env(safe-area-inset-top, 0px));
+    right: 8px;
+    z-index: 10000;
+    width: min(320px, calc(100% - 16px));
+    padding: 12px;
+    border-radius: 8px;
+    background: #10131a;
+    color: white;
+    font: 14px/1.5 sans-serif;
+}
+
+#game-system-controls {
+    position: absolute;
+    top: max(8px, env(safe-area-inset-top, 0px));
+    left: max(8px, env(safe-area-inset-left, 0px));
+    z-index: 10000;
+    display: flex;
+    gap: 8px;
+}
+#game-system-controls button {
+    min-width: 44px;
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid #ffffff55;
+    border-radius: 8px;
+    background: #000b;
+    color: white;
+    font: 14px sans-serif;
+    touch-action: manipulation;
+    cursor: pointer;
+}
+#game-system-controls button:active {
+    background: #334155;
+}
+
+/* Layout editor overlays capture input while the existing controls stay visible. */
+#control-layout-open {
+    position: fixed;
+    top: calc(104px + env(safe-area-inset-top, 0px));
+    right: max(8px, env(safe-area-inset-right));
+    z-index: 10002;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #ffffff55;
+    border-radius: 50%;
+    background: #000b;
+    color: white;
+    font: 24px sans-serif;
+    touch-action: manipulation;
+}
+#control-layout-editor {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    color: white;
+    font: 14px sans-serif;
+}
+#control-layout-editor[hidden], #control-layout-open[hidden] { display: none; }
+.layout-drag-layer { position: absolute; inset: 0; background: #0005; touch-action: none; }
+.layout-control-box {
+    position: absolute;
+    border: 2px dashed #fff;
+    border-radius: 10px;
+    background: #17243855;
+    color: white;
+    padding: 0;
+    font: bold 12px sans-serif;
+    touch-action: none;
+    cursor: move;
+}
+.layout-control-box.selected { border-color: #00f5d4; background: #006c6255; }
+.layout-panel {
+    position: absolute;
+    left: 50%;
+    bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    width: min(420px, calc(100% - 16px));
+    padding: 10px 12px;
+    border: 1px solid #ffffff55;
+    border-radius: 12px;
+    background: #101827f5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+.layout-panel label { display: flex; align-items: center; gap: 6px; }
+.layout-panel select { max-width: 120px; min-height: 36px; color: white; background: #263345; border: 0; border-radius: 6px; }
+.layout-panel input[type=range] { width: 110px; accent-color: #00f5d4; }
+.layout-panel output { width: 38px; font-variant-numeric: tabular-nums; }
+.layout-instruction { flex: 1 1 100%; font-size: 12px; color: #cbd5e1; }
+.layout-actions { display: flex; gap: 8px; width: 100%; justify-content: flex-end; }
+.layout-actions button { min-height: 36px; padding: 0 14px; border: 1px solid #ffffff44; border-radius: 6px; background: #263345; color: white; }
+.layout-actions button[type=submit] { background: #007e6f; }
+
+/* Avoid an extra full-screen compositing layer on memory-constrained phones. */
+.mobile-game-content #crt-overlay { display: none; }
+
+#multiplayer-open { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 10003; padding: 8px 12px; min-height: 40px; border: 1px solid #ffffff55; border-radius: 8px; color: white; background: #152539dd; font: 14px sans-serif; touch-action: manipulation; }
+#multiplayer-dialog { position: fixed; inset: 0; margin: auto; width: min(620px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; padding: 16px; border: 1px solid #526375; border-radius: 12px; background: #111a27; color: white; font: 14px/1.5 sans-serif; }
+#multiplayer-dialog::backdrop { background: #0009; }
+#multiplayer-dialog header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+#multiplayer-dialog p, #multiplayer-dialog label { display: block; margin: 10px 0; }
+#multiplayer-dialog textarea { display: block; box-sizing: border-box; width: 100%; min-height: 65px; padding: 8px; border: 1px solid #526375; border-radius: 6px; background: #07101c; color: white; font: 16px monospace; resize: vertical; }
+#multiplayer-dialog button { min-height: 40px; padding: 6px 12px; border: 1px solid #526375; border-radius: 6px; background: #26394e; color: white; font: inherit; touch-action: manipulation; }
+.multiplayer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.multiplayer-status { color: #5eead4; }
+#multiplayer-dialog small { display: block; margin-top: 12px; color: #cbd5e1; }
+.multiplayer-active .ejs_menu_bar { pointer-events: none; opacity: .4; }
+
+.pairing-qr-display { margin: 12px 0; text-align: center; }
+.pairing-qr-display[hidden], .pairing-qr-camera[hidden] { display: none; }
+.pairing-qr-image { width: min(420px, 100%, calc(100dvh - 70px)); margin: auto; background: white; border-radius: 8px; overflow: hidden; }
+.pairing-qr-image svg { width: 100%; height: auto; display: block; }
+.pairing-qr-camera { margin: 12px 0; text-align: center; }
+.pairing-qr-camera video { display: block; width: min(440px, 100%); max-height: 260px; margin: 0 auto 8px; object-fit: contain; background: #000; border-radius: 8px; }
+.pairing-copy { margin: 14px 0; }
+.pairing-copy summary { cursor: pointer; min-height: 40px; padding-top: 8px; }
+
+/* Cancel the outer game rotation exactly once for the camera preview. */
+.mobile-game-content .pairing-camera-viewport {
+    position: relative;
+    width: min(440px, 100%);
+    aspect-ratio: 16 / 9;
+    max-height: min(240px, 55dvh);
+    margin: 0 auto 8px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #000;
+}
+.mobile-game-content .pairing-camera-viewport video {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 100%; height: 100%; max-height: none;
+    margin: 0;
+    object-fit: contain;
+    transform: translate(-50%, -50%) rotate(var(--camera-rotation, 0deg));
+}
+.mobile-game-content .pairing-camera-viewport.rotated-camera video {
+    width: var(--preview-height);
+    height: var(--preview-width);
+}
+
+/* Portrait handheld: screen above, existing native controls below. */
+@media (orientation: portrait) {
+    .mobile-game-content #game-viewport {
+        background: linear-gradient(160deg, #242a3b 48%, #111522 100%);
+    }
+    .mobile-game-content #game-viewport .ejs_canvas_parent {
+        position: absolute;
+        top: max(56px, env(safe-area-inset-top, 0px));
+        left: 0;
+        width: 100%;
+        height: calc(48% - max(56px, env(safe-area-inset-top, 0px)));
+        background: #000;
+        border-bottom: 3px solid #394058;
+    }
+    .mobile-game-content .ejs_virtualGamepad_parent {
+        position: fixed;
+        left: 0; bottom: 0;
+        width: 100%; height: 50dvh;
+    }
+    .mobile-game-content .ejs_virtualGamepad_left {
+        left: max(16px, 6vw);
+        bottom: max(64px, 14dvh);
+    }
+    .mobile-game-content .ejs_virtualGamepad_right {
+        right: max(16px, 6vw);
+        bottom: max(64px, 14dvh);
+    }
+    .mobile-game-content #game-system-controls {
+        position: fixed;
+        top: 52dvh;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* Fit the arcade's 4:3 picture inside landscape, leaving black side bars.
+   Keep the surrounding viewport full-size so native controls retain their places. */
+@media (orientation: landscape) {
+    .mobile-game-content #game-viewport .ejs_canvas_parent {
+        position: absolute;
+        left: 50%; top: 50%;
+        width: min(100%, calc(100dvh * 4 / 3));
+        height: min(100%, calc(100vw * 3 / 4));
+        transform: translate(-50%, -50%);
+        background: #000;
+    }
+}
