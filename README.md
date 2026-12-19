@@ -1,6 +1,6 @@
 # 🦖 Cadillacs and Dinosaurs — Web Arcade (60 FPS)
 
-> Play Capcom's legendary 1993 arcade beat 'em up **Cadillacs and Dinosaurs** directly in any web browser, on any device, with zero installation.
+> Jogue o lendário arcade beat 'em up **Cadillacs and Dinosaurs** da Capcom de 1993 diretamente em qualquer navegador da web, em qualquer dispositivo, sem instalação.
 
 [![60 FPS](https://img.shields.io/badge/Performance-60%20FPS-10b981?style=flat-square)](#)
 [![WebAssembly](https://img.shields.io/badge/Engine-WebAssembly%20(FBNeo)-ff0055?style=flat-square)](#)
